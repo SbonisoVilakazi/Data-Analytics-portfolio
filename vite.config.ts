@@ -8,5 +8,5 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  base: '/data-analytics-portfolio/',
+  base: '/Data-Analytics-portfolio/',
 })
