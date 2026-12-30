@@ -1,4 +1,4 @@
-
+﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   Database,
@@ -8,8 +8,34 @@ import {
 } from 'lucide-react'
 import { motion } from 'motion/react'
 import { categories } from '../data/categories'
+import { getPublishedProjects } from '../lib/projects'
+import type { ProjectWithImages } from '../types/project'
 
 export default function Projects() {
+  const [projects, setProjects] = useState<ProjectWithImages[]>([])
+
+  useEffect(() => {
+    let active = true
+
+    async function loadProjects() {
+      try {
+        const records = await getPublishedProjects()
+
+        if (active) {
+          setProjects(records)
+        }
+      } catch (error) {
+        console.error('Unable to load project counts:', error)
+      }
+    }
+
+    loadProjects()
+
+    return () => {
+      active = false
+    }
+  }, [])
+
   return (
     <section
       id="projects"
@@ -42,6 +68,10 @@ export default function Projects() {
                 : category.id === 'sql'
                   ? Database
                   : null
+
+            const projectCount = projects.filter(
+              project => project.category === category.id
+            ).length
 
             return (
               <motion.div
@@ -106,9 +136,15 @@ export default function Projects() {
                       {category.description}
                     </p>
 
-                    <p className="mt-6 text-xs font-medium tracking-wider text-neutral-400 transition group-hover:text-white">
-                      OPEN PROJECT FOLDER →
-                    </p>
+                    <div className="mt-6 flex items-center justify-between">
+                      <p className="text-xs font-medium tracking-wider text-neutral-400">
+                        {projectCount} {projectCount === 1 ? 'PROJECT' : 'PROJECTS'}
+                      </p>
+
+                      <p className="text-xs font-medium tracking-wider text-neutral-400 transition group-hover:text-white">
+                        OPEN PROJECT FOLDER
+                      </p>
+                    </div>
 
                   </div>
 

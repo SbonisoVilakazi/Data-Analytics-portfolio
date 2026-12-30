@@ -1,4 +1,4 @@
-
+﻿
 import { motion } from 'motion/react'
 import { Download } from 'lucide-react'
 
@@ -7,7 +7,7 @@ const bars = [15, 24, 32, 19, 38, 27, 42, 23, 34, 18, 29, 39, 22, 33, 16, 27]
 export default function ResumeButton() {
   return (
     <motion.a
-      href="/resume.pdf"
+      href={`${import.meta.env.BASE_URL}resume.pdf`}
       download="Sboniso-Vilakazi-Resume.pdf"
       whileHover={{ y: -3, scale: 1.02 }}
       whileTap={{ scale: 0.97 }}
@@ -67,3 +67,4 @@ export default function ResumeButton() {
     </motion.a>
   )
 }
+

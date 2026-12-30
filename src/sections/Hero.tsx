@@ -1,4 +1,4 @@
-
+﻿
 import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import Portrait3D from '../components/Portrait3D'
 import ResumeButton from '../components/ResumeButton'
@@ -8,14 +8,14 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden bg-[#080808] px-8 pt-28 md:px-16"
+      className="relative flex min-h-screen flex-col items-start justify-center gap-8 overflow-hidden bg-[#080808] px-6 py-28 md:flex-row md:items-center md:justify-start md:gap-0 md:px-16 md:py-0"
     >
       {/* Background decoration */}
       <div className="pointer-events-none absolute right-0 top-1/4 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-[150px]" />
 
       {/* Introduction */}
       <motion.div
-        className="relative z-10 max-w-3xl md:w-[58%]"
+        className="relative z-10 w-full max-w-3xl md:w-[52%]"
         initial={{ opacity: 0, x: -60 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{
@@ -71,7 +71,7 @@ const Hero = () => {
 
       {/* 3D Portrait */}
       <motion.div
-        className="pointer-events-auto absolute right-0 top-1/2 z-20 block w-full -translate-y-1/2 md:w-[48%]"
+        className="pointer-events-auto relative z-0 mt-4 block w-full md:absolute md:right-0 md:top-1/2 md:z-20 md:mt-0 md:w-[44%] md:-translate-y-1/2"
         initial={{ opacity: 0, x: 80, scale: 0.85 }}
         animate={{ opacity: 1, x: 0, scale: 1 }}
         transition={{
@@ -97,3 +97,7 @@ const Hero = () => {
 }
 
 export default Hero
+
+
+
+
